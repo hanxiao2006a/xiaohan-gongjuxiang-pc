@@ -1,0 +1,40 @@
+name: build-pc
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 解压源码包
+        shell: pwsh
+        run: Expand-Archive -Path xiaohan-gongjuxiang-pc-src.zip -DestinationPath . -Force
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 打包绿色单文件版
+        shell: pwsh
+        run: |
+          pip install pyinstaller
+          if (Test-Path pc/requirements.txt) { pip install -r pc/requirements.txt }
+          pyinstaller --onefile --windowed --name XiaohanGongjuxiang pc/xiaohan_yasuo_pc.py
+      - name: 构建 Setup 安装向导版
+        shell: pwsh
+        run: |
+          choco install innosetup -y --no-progress
+          Copy-Item installer.iss pc/installer.iss -Force
+          New-Item -ItemType Directory -Force pc/dist | Out-Null
+          Copy-Item dist/*.exe pc/dist/ -Force
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" pc/installer.iss
+      - name: 发布 Release（Setup + 绿色版）
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.6.0
+          fail_on_unmatched_files: true
+          files: |
+            pc/dist-installer/XiaohanGongjuxiang-Setup-v1.6.0.exe
+            dist/XiaohanGongjuxiang.exe
