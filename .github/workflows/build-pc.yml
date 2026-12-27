@@ -33,8 +33,11 @@ jobs:
       - name: 发布 Release（Setup + 绿色版）
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.6.8
-          fail_on_unmatched_files: true
+          tag_name: v1.6.9
+          name: 晓寒工具箱 PC v1.6.9
+          body: |
+            更新说明：修复 disc 模块。安装版 XiaohanGongjuxiang-Setup-v1.6.9.exe；绿色版 XiaohanGongjuxiang.exe；安卓源码 xiaohan-gongjuxiang-android-src.zip。
           files: |
-            pc/dist-installer/XiaohanGongjuxiang-Setup-v1.6.8.exe
+            pc/Output/XiaohanGongjuxiang-Setup-v1.6.9.exe
             dist/XiaohanGongjuxiang.exe
+            xiaohan-gongjuxiang-android-src.zip
