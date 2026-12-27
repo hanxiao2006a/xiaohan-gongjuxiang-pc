@@ -1,6 +1,8 @@
 name: build-pc
 on:
   push:
+    branches: [main]
+    paths: ["xiaohan-gongjuxiang-pc-src.zip"]
     tags: ["v*"]
   workflow_dispatch:
 permissions:
@@ -36,8 +38,8 @@ jobs:
           tag_name: v1.6.9
           name: 晓寒工具箱 PC v1.6.9
           body: |
-            更新说明：修复 disc 模块。安装版 XiaohanGongjuxiang-Setup-v1.6.9.exe；绿色版 XiaohanGongjuxiang.exe；安卓源码 xiaohan-gongjuxiang-android-src.zip。
+            更新说明：修复 disc 模块。安装版 XiaohanGongjuxiang-Setup-v1.6.9.exe；绿色版 XiaohanGongjuxiang.exe。
+          fail_on_unmatched_files: true
           files: |
-            pc/Output/XiaohanGongjuxiang-Setup-v1.6.9.exe
+            pc/dist-installer/XiaohanGongjuxiang-Setup-v1.6.9.exe
             dist/XiaohanGongjuxiang.exe
-            xiaohan-gongjuxiang-android-src.zip
