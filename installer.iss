@@ -2,7 +2,7 @@
 ; 修正点：语言文件改 compiler:Default.isl（ChineseSimplified.isl 下载不可靠，
 ; 小龙虾构建曾因此连失败3次）；Files 改单文件 exe（与 workflow 的 PyInstaller --onefile 一致）。
 #define MyAppName "晓寒工具箱"
-#define MyAppVersion "1.6.8"
+#define MyAppVersion "1.6.9"
 #define MyAppPublisher "韩晓寒"
 #define MyAppExeName "XiaohanGongjuxiang.exe"
 
