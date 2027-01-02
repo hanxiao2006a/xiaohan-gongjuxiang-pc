@@ -5,7 +5,7 @@ android {
   defaultConfig { applicationId "com.xiaohan.gongjuxiang.phone"
     minSdk 26; targetSdk 34; versionCode 169; versionName "1.6.9" }
   signingConfigs { han { storeFile file("keystore/han-signing.p12"); storePassword "jindouyun2026"; keyAlias "jindouyun"; keyPassword "jindouyun2026"; storeType "PKCS12" } }
-  buildTypes { debug { signingConfig signingConfigs.han } release { minifyEnabled false; signingConfig signingConfigs.han } }
+  buildTypes { debug { signingConfig signingConfigs.han }; release { minifyEnabled false; signingConfig signingConfigs.han } }
   compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
   kotlinOptions { jvmTarget = "17" }
 }
