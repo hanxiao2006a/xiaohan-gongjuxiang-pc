@@ -1,0 +1,19 @@
+plugins { id "com.android.application"; id "org.jetbrains.kotlin.android" }
+android {
+  namespace "com.xiaohan.gongjuxiang"
+  compileSdk 34
+  defaultConfig { applicationId "com.xiaohan.gongjuxiang.phone"
+    minSdk 26; targetSdk 34; versionCode 169; versionName "1.6.9" }
+  signingConfigs { han { storeFile file("keystore/han-signing.p12"); storePassword "jindouyun2026"; keyAlias "jindouyun"; keyPassword "jindouyun2026"; storeType "PKCS12" } }
+  buildTypes { debug { signingConfig signingConfigs.han } release { minifyEnabled false; signingConfig signingConfigs.han } }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+  kotlinOptions { jvmTarget = "17" }
+}
+dependencies {
+  implementation "androidx.core:core-ktx:1.13.1"
+  implementation "androidx.documentfile:documentfile:1.0.1"
+  implementation "com.journeyapps:zxing-android-embedded:4.3.0"
+  implementation "org.apache.commons:commons-compress:1.26.2"
+  implementation "org.tukaani:xz:1.10"
+  implementation "com.github.junrar:junrar:7.5.5"  // RAR 解压（RAR4；RAR5/加密请用 PC 版）
+}
